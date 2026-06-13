@@ -35,15 +35,11 @@
       --gray-50: #1e1e1c;
       --gray-100: #2a2a27;
       --gray-200: #3a3a36;
-      --gray-400: #888780;
-      --gray-700: #c8c6be;
-      --gray-900: #f0ede6;
       --text: #f0ede6;
       --text-muted: #a09e97;
       --border: rgba(255,255,255,0.1);
       --green-light: #0d3326;
       --amber-light: #2d1f05;
-      --red-light: #2d0f0f;
     }
   }
 
@@ -52,7 +48,7 @@
     background: var(--gray-50);
     color: var(--text);
     min-height: 100svh;
-    padding-bottom: 24px;
+    padding-bottom: 32px;
   }
 
   header {
@@ -63,12 +59,12 @@
     align-items: center;
     gap: 10px;
   }
-  header svg { flex-shrink: 0; }
   header h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.2px; }
-  header p { font-size: 12px; opacity: 0.75; }
+  header p  { font-size: 12px; opacity: 0.75; }
 
   .wrap { padding: 12px 14px; max-width: 480px; margin: 0 auto; }
 
+  /* ── Clock ── */
   .clock-card {
     background: var(--gray-900);
     color: #fff;
@@ -78,235 +74,214 @@
     text-align: center;
   }
   .clock {
-    font-size: 64px;
-    font-weight: 700;
+    font-size: 64px; font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: 2px;
     font-family: 'Courier New', monospace;
-    line-height: 1;
-    transition: color 0.2s;
+    line-height: 1; transition: color 0.2s;
   }
   .clock.running { color: #5DCAA5; }
-  .clock.paused { color: var(--amber); }
-
+  .clock.paused  { color: var(--amber); }
   .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-top: 8px;
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px; margin-top: 8px;
   }
-  .badge-idle { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.55); }
+  .badge-idle    { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.55); }
   .badge-running { background: var(--green-light); color: var(--green-dark); }
-  .badge-paused { background: var(--amber-light); color: var(--amber); }
+  .badge-paused  { background: var(--amber-light); color: var(--amber); }
 
+  /* ── Cards ── */
   .card {
-    background: #fff;
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    background: #fff; border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 10px;
   }
-  @media (prefers-color-scheme: dark) {
-    .card { background: var(--gray-100); }
-  }
-
+  @media (prefers-color-scheme: dark) { .card { background: var(--gray-100); } }
   .card-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-muted);
-    margin-bottom: 10px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 10px;
   }
 
-  .offset-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 10px;
+  /* ── Inputs ── */
+  input[type="text"], input[type="number"], input[type="url"] {
+    padding: 9px 10px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 15px;
+    background: var(--gray-50); color: var(--text);
   }
-  .offset-row input {
-    width: 54px;
-    text-align: center;
-    font-size: 22px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 4px;
-    background: var(--gray-50);
-    color: var(--text);
-    -moz-appearance: textfield;
-  }
-  .offset-row input::-webkit-inner-spin-button,
-  .offset-row input::-webkit-outer-spin-button { -webkit-appearance: none; }
-  .offset-row input:focus { outline: none; border-color: var(--green); }
+  input:focus { outline: none; border-color: var(--green); }
+  input[type="number"] { -moz-appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  .two-col { display: flex; gap: 8px; margin-bottom: 10px; }
+  .two-col input { flex: 1; }
+  .two-col input:first-child { flex: 1.6; }
+
+  /* ── Offset row ── */
+  .offset-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .offset-row input { width: 54px; text-align: center; font-size: 22px; font-weight: 600; }
   .sep { font-size: 22px; font-weight: 700; color: var(--text-muted); }
   .offset-hint { font-size: 11px; color: var(--text-muted); margin-left: 4px; }
 
+  /* ── Buttons ── */
   .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    width: 100%;
-    padding: 12px;
-    border-radius: var(--radius);
-    border: 1.5px solid var(--border);
-    background: var(--gray-50);
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: transform 0.1s, opacity 0.1s;
-    -webkit-tap-highlight-color: transparent;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; padding: 12px; border-radius: var(--radius);
+    border: 1.5px solid var(--border); background: var(--gray-50); color: var(--text);
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: transform 0.1s, opacity 0.1s; -webkit-tap-highlight-color: transparent;
   }
   .btn:active { transform: scale(0.97); opacity: 0.85; }
   .btn:disabled { opacity: 0.4; pointer-events: none; }
-
-  .btn-green { background: var(--green); border-color: var(--green-dark); color: #fff; font-size: 16px; padding: 14px; }
-  .btn-blue { background: var(--blue); border-color: var(--blue-dark); color: #fff; font-size: 16px; padding: 14px; }
+  .btn-green  { background: var(--green);  border-color: var(--green-dark); color: #fff; font-size: 16px; padding: 14px; }
+  .btn-danger { color: var(--red); border-color: rgba(163,45,45,0.3); }
   .btn-row { display: flex; gap: 8px; margin-top: 8px; }
   .btn-row .btn { flex: 1; font-size: 14px; padding: 11px; }
-  .btn-danger { color: var(--red); border-color: rgba(163,45,45,0.3); }
 
   .record-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 20px;
-    border-radius: var(--radius-lg);
-    background: var(--blue);
-    border: 2px solid var(--blue-dark);
-    color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 22px; border-radius: var(--radius-lg);
+    background: var(--blue); border: 2px solid var(--blue-dark);
+    color: #fff; font-size: 22px; font-weight: 700; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.08s, background 0.1s;
-    letter-spacing: -0.3px;
+    transition: transform 0.08s, background 0.1s; letter-spacing: -0.3px;
   }
-  .record-btn:active { transform: scale(0.97); background: var(--blue-dark); }
+  .record-btn:active   { transform: scale(0.97); background: var(--blue-dark); }
   .record-btn:disabled { background: var(--gray-200); border-color: var(--border); color: var(--text-muted); }
 
-  .runner-inputs { display: flex; gap: 8px; margin-bottom: 10px; }
-  .bib-input { width: 85px; }
-  .name-input { flex: 1; }
-  .runner-inputs input {
-    padding: 10px 10px;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
-    background: var(--gray-50);
-    color: var(--text);
-  }
-  .runner-inputs input:focus { outline: none; border-color: var(--green); }
+  /* ── Recorder identity ── */
+  .recorder-row { display: flex; gap: 8px; align-items: center; }
+  .recorder-row label { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+  .recorder-row input { flex: 1; font-size: 14px; }
 
-  .recorder-id-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-    align-items: center;
+  /* ── Latest finisher banner ── */
+  .latest-banner {
+    display: none;
+    background: var(--green-dark); color: #fff;
+    border-radius: var(--radius-lg); padding: 12px 16px;
+    margin-bottom: 10px; align-items: center; gap: 12px;
   }
-  .recorder-id-row label { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
-  .recorder-id-row input {
-    flex: 1;
-    padding: 8px 10px;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    background: var(--gray-50);
-    color: var(--text);
-  }
-  .recorder-id-row input:focus { outline: none; border-color: var(--blue); }
+  .latest-banner.visible { display: flex; }
+  .latest-place { font-size: 13px; font-weight: 700; opacity: 0.75; min-width: 28px; }
+  .latest-time  { font-family: 'Courier New', monospace; font-size: 28px; font-weight: 700; flex: 1; }
+  .latest-label { font-size: 11px; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.06em; }
 
-  .finisher-list { max-height: 260px; overflow-y: auto; }
+  /* ── Finisher list ── */
+  .finisher-list { max-height: 280px; overflow-y: auto; }
   .fin-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 0;
-    border-bottom: 0.5px solid var(--border);
-    font-size: 14px;
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 14px;
   }
   .fin-row:last-child { border-bottom: none; }
-  .fin-place { font-weight: 700; min-width: 26px; font-size: 13px; color: var(--text-muted); }
-  .gold { color: #BA7517; }
+  .fin-place { font-weight: 700; min-width: 24px; font-size: 13px; color: var(--text-muted); }
+  .gold   { color: #BA7517; }
   .silver { color: #888780; }
   .bronze { color: #854F0B; }
-  .fin-time { font-family: 'Courier New', monospace; font-weight: 600; font-size: 15px; min-width: 80px; }
-  .fin-info { flex: 1; font-size: 13px; color: var(--text-muted); }
-  .fin-sync { font-size: 10px; }
-  .synced { color: var(--green); }
+  .fin-time { font-family: 'Courier New', monospace; font-weight: 600; font-size: 15px; min-width: 78px; }
+  .fin-bib {
+    width: 64px; font-size: 13px; padding: 4px 6px;
+    border: 1.5px solid transparent; border-radius: 6px;
+    background: transparent; color: var(--text-muted);
+    text-align: center; cursor: text;
+  }
+  .fin-bib:focus { border-color: var(--blue); background: var(--gray-50); color: var(--text); outline: none; }
+  .fin-bib::placeholder { color: var(--gray-200); }
+  .fin-recorder { flex: 1; font-size: 12px; color: var(--text-muted); }
+  .fin-sync { font-size: 11px; }
+  .synced   { color: var(--green); }
   .unsynced { color: var(--text-muted); }
-  .fin-del { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px; padding: 4px 6px; line-height: 1; }
+  .fin-del  { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px; padding: 4px 6px; line-height: 1; }
   .empty-state { text-align: center; color: var(--text-muted); font-size: 14px; padding: 24px 0; }
 
+  /* ── Setup banner ── */
   .setup-banner {
-    background: var(--amber-light);
-    border: 1px solid rgba(186,117,23,0.3);
-    border-radius: var(--radius);
-    padding: 10px 14px;
-    font-size: 13px;
-    color: var(--amber);
-    margin-bottom: 10px;
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
+    border-radius: var(--radius); padding: 10px 14px; font-size: 13px;
+    margin-bottom: 10px; display: flex; gap: 8px; align-items: flex-start;
+    background: var(--amber-light); border: 1px solid rgba(186,117,23,0.3); color: var(--amber);
+  }
+  .setup-banner.connected {
+    background: var(--green-light); border-color: rgba(15,110,86,0.3); color: var(--green-dark);
   }
   .setup-banner a { color: var(--amber); font-weight: 600; }
+  .setup-banner.connected a { color: var(--green-dark); }
 
+  /* ── Export ── */
   .export-row { display: flex; gap: 8px; }
   .export-row .btn { flex: 1; font-size: 13px; padding: 10px; }
   .export-hint { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 6px; }
 
+  /* ── Sync status ── */
+  .sync-status { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 6px; }
+  .sync-ok  { color: var(--green); }
+  .sync-err { color: var(--red); }
+
+  /* ── Toast ── */
   .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
+    position: fixed; bottom: 24px; left: 50%;
     transform: translateX(-50%) translateY(80px);
-    background: var(--gray-900);
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: transform 0.25s ease;
-    z-index: 999;
-    white-space: nowrap;
+    background: var(--gray-900); color: #fff;
+    padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: 500;
+    transition: transform 0.25s ease; z-index: 999; white-space: nowrap;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
-  .sync-status { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 6px; }
-  .sync-ok { color: var(--green); }
-  .sync-err { color: var(--red); }
+  /* ── Setup modal ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 100;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; padding: 20px;
+    max-width: 420px; width: 100%;
+  }
+  @media (prefers-color-scheme: dark) { .modal-box { background: var(--gray-100); } }
+  .modal-box h2 { font-size: 16px; margin-bottom: 8px; }
+  .modal-box p  { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .modal-box input { width: 100%; margin-bottom: 12px; }
+  .modal-btns { display: flex; gap: 8px; }
+  .modal-btns button { flex: 1; padding: 11px; border-radius: 8px; border: none; font-size: 15px; cursor: pointer; }
+  .modal-save   { background: var(--green); color: #fff; font-weight: 600; }
+  .modal-cancel { background: var(--gray-100); color: var(--text); }
 </style>
 </head>
 <body>
 
 <header>
-  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="flex-shrink:0;">
     <circle cx="14" cy="14" r="13" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
     <path d="M8 20 L14 8 L20 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M10 16 h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
   </svg>
-  <div>
+  <div style="flex:1;">
     <h1>XC Race Timer</h1>
-    <p>Finish line recorder</p>
+    <p id="header-sub">Finish line recorder</p>
   </div>
+  <button onclick="showSetup()" aria-label="Sheets settings"
+    style="background:rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.3); border-radius:8px; color:#fff; padding:8px 10px; cursor:pointer; font-size:18px; line-height:1; flex-shrink:0;">
+    ⚙️
+  </button>
 </header>
 
 <div class="wrap">
 
-  <!-- Setup banner — shown until script URL is configured -->
+  <!-- Setup banner — always visible, switches state -->
   <div class="setup-banner" id="setup-banner">
-    ⚠️ <span>Google Sheets sync is not configured. <a href="#" onclick="showSetup();return false;">Tap to add your script URL</a> or use CSV export below.</span>
+    <span id="banner-text">⚠️ Google Sheets sync not configured. <a href="#" onclick="showSetup();return false;">Tap here to add your script URL</a>, or use CSV export below.</span>
+  </div>
+
+  <!-- Meet info -->
+  <div class="card">
+    <div class="card-label">Meet info</div>
+    <div class="two-col">
+      <input type="text" id="meet-name" placeholder="Meet name" aria-label="Meet name" />
+      <input type="text" id="division" placeholder="Division / grade" aria-label="Division" />
+    </div>
+    <div class="recorder-row">
+      <label for="recorder-name">Recorder</label>
+      <input type="text" id="recorder-name" placeholder="Your name" />
+    </div>
   </div>
 
   <!-- Clock -->
@@ -319,11 +294,11 @@
   <div class="card">
     <div class="card-label">Start — jump clock to offset time</div>
     <div class="offset-row">
-      <input type="number" id="off-min" min="0" max="99" value="0" inputmode="numeric" aria-label="minutes" />
+      <input type="number" id="off-min"   min="0" max="99" value="0" inputmode="numeric" aria-label="minutes" />
       <span class="sep">:</span>
-      <input type="number" id="off-sec" min="0" max="59" value="0" inputmode="numeric" aria-label="seconds" />
+      <input type="number" id="off-sec"   min="0" max="59" value="0" inputmode="numeric" aria-label="seconds" />
       <span class="sep">.</span>
-      <input type="number" id="off-tenth" min="0" max="9" value="0" inputmode="numeric" aria-label="tenths" style="width:46px;" />
+      <input type="number" id="off-tenth" min="0" max="9"  value="0" inputmode="numeric" aria-label="tenths" style="width:46px;" />
       <span class="offset-hint">mm : ss . t</span>
     </div>
     <button class="btn btn-green" id="start-btn" onclick="startTimer()">▶ Start timer</button>
@@ -333,29 +308,24 @@
     </div>
   </div>
 
-  <!-- Recorder identity -->
-  <div class="card">
-    <div class="card-label">Who's recording?</div>
-    <div class="recorder-id-row">
-      <label for="recorder-name">Your name</label>
-      <input type="text" id="recorder-name" placeholder="e.g. Coach Kim" />
+  <!-- Latest finisher -->
+  <div class="latest-banner" id="latest-banner">
+    <div>
+      <div class="latest-label">Latest finish</div>
+      <div class="latest-place" id="latest-place">—</div>
     </div>
+    <div class="latest-time" id="latest-time">—</div>
   </div>
 
-  <!-- Record finisher -->
+  <!-- Record button -->
   <div class="card">
-    <div class="card-label">Record a finisher</div>
-    <div class="runner-inputs">
-      <input type="number" id="bib-in" placeholder="Bib #" class="bib-input" inputmode="numeric" aria-label="Bib number" />
-      <input type="text" id="name-in" placeholder="Runner name (optional)" class="name-input" aria-label="Runner name" />
-    </div>
     <button class="record-btn" id="record-btn" onclick="recordFinisher()" disabled>🏁 Record finish</button>
     <div class="sync-status" id="sync-status"></div>
   </div>
 
   <!-- Finisher list -->
   <div class="card">
-    <div class="card-label">Finishers (<span id="count">0</span>)</div>
+    <div class="card-label">Finishers (<span id="count">0</span>) — tap Bib # to edit</div>
     <div class="finisher-list" id="finisher-list">
       <div class="empty-state">No finishers recorded yet.</div>
     </div>
@@ -371,17 +341,17 @@
     <div class="export-hint">CSV → Google Sheets: File → Import · Copy → paste into cell A1</div>
   </div>
 
-</div>
+</div><!-- /wrap -->
 
 <!-- Setup modal -->
-<div id="setup-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:100; align-items:center; justify-content:center; padding:20px;">
-  <div style="background:#fff; border-radius:14px; padding:20px; max-width:420px; width:100%;">
-    <h2 style="font-size:16px; margin-bottom:8px;">Google Sheets script URL</h2>
-    <p style="font-size:13px; color:#5F5E5A; margin-bottom:12px;">Paste the Web App URL from your Google Apps Script deployment here. See the setup guide for instructions.</p>
-    <input type="url" id="script-url-input" placeholder="https://script.google.com/macros/s/..." style="width:100%; padding:10px; border:1.5px solid #ccc; border-radius:8px; font-size:14px; margin-bottom:12px;" />
-    <div style="display:flex; gap:8px;">
-      <button onclick="saveScriptUrl()" style="flex:1; padding:11px; background:#1D9E75; color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer;">Save</button>
-      <button onclick="document.getElementById('setup-modal').style.display='none'" style="flex:1; padding:11px; background:#eee; border:none; border-radius:8px; font-size:15px; cursor:pointer;">Cancel</button>
+<div class="modal-overlay" id="setup-modal">
+  <div class="modal-box">
+    <h2>Google Sheets script URL</h2>
+    <p>Paste the Web App URL from your Google Apps Script deployment. See the setup guide for step-by-step instructions.</p>
+    <input type="url" id="script-url-input" placeholder="https://script.google.com/macros/s/..." />
+    <div class="modal-btns">
+      <button class="modal-save"   onclick="saveScriptUrl()">Save</button>
+      <button class="modal-cancel" onclick="closeSetup()">Cancel</button>
     </div>
   </div>
 </div>
@@ -392,42 +362,62 @@
 // ── State ──────────────────────────────────────────────────────────────────
 let startEpoch = null, offsetMs = 0, timerInterval = null;
 let running = false, paused = false, pausedAt = 0;
-let finishers = [];
-let scriptUrl = localStorage.getItem('xc_script_url') || '';
+let finishers = []; // stored newest-first
+let scriptUrl = '';
 
 // ── Init ───────────────────────────────────────────────────────────────────
 (function init() {
-  const saved = localStorage.getItem('xc_recorder_name');
-  if (saved) document.getElementById('recorder-name').value = saved;
-  if (scriptUrl) hideBanner();
-  const savedUrl = localStorage.getItem('xc_script_url');
-  if (savedUrl) { scriptUrl = savedUrl; hideBanner(); }
+  const savedName = localStorage.getItem('xc_recorder_name');
+  if (savedName) document.getElementById('recorder-name').value = savedName;
+  const savedMeet = localStorage.getItem('xc_meet_name');
+  if (savedMeet) document.getElementById('meet-name').value = savedMeet;
+  const savedDiv  = localStorage.getItem('xc_division');
+  if (savedDiv)  document.getElementById('division').value = savedDiv;
+  const savedUrl  = localStorage.getItem('xc_script_url');
+  if (savedUrl)  { scriptUrl = savedUrl; }
+  updateBanner();
 })();
 
-function hideBanner() { document.getElementById('setup-banner').style.display = 'none'; }
-function showSetup() { document.getElementById('setup-modal').style.display = 'flex'; }
+function updateBanner() {
+  const banner = document.getElementById('setup-banner');
+  const text   = document.getElementById('banner-text');
+  if (scriptUrl) {
+    banner.classList.add('connected');
+    text.innerHTML = '✓ Google Sheets connected. <a href="#" onclick="showSetup();return false;">Tap ⚙️ to change URL.</a>';
+  } else {
+    banner.classList.remove('connected');
+    text.innerHTML = '⚠️ Google Sheets sync not configured. <a href="#" onclick="showSetup();return false;">Tap here to add your script URL</a>, or use CSV export below.';
+  }
+}
+function showSetup()  {
+  const el = document.getElementById('script-url-input');
+  el.value = scriptUrl;
+  document.getElementById('setup-modal').classList.add('open');
+}
+function closeSetup() { document.getElementById('setup-modal').classList.remove('open'); }
+
 function saveScriptUrl() {
   const val = document.getElementById('script-url-input').value.trim();
   if (!val.startsWith('https://script.google.com')) { toast('Paste a valid Apps Script URL'); return; }
   scriptUrl = val;
   localStorage.setItem('xc_script_url', val);
-  hideBanner();
-  document.getElementById('setup-modal').style.display = 'none';
+  updateBanner();
+  closeSetup();
   toast('Script URL saved ✓');
 }
 
 // ── Timer core ─────────────────────────────────────────────────────────────
 function msToDisplay(ms) {
-  const tenths = Math.floor(ms / 100) % 10;
+  const tenths   = Math.floor(ms / 100) % 10;
   const totalSec = Math.floor(ms / 1000);
-  const secs = totalSec % 60;
-  const mins = Math.floor(totalSec / 60);
+  const secs     = totalSec % 60;
+  const mins     = Math.floor(totalSec / 60);
   return `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}.${tenths}`;
 }
 
 function getCurrentMs() {
   if (running) return offsetMs + (Date.now() - startEpoch);
-  if (paused) return pausedAt;
+  if (paused)  return pausedAt;
   return offsetMs;
 }
 
@@ -437,24 +427,23 @@ function updateClock() {
 
 function startTimer() {
   if (timerInterval) clearInterval(timerInterval);
-  const min = parseInt(document.getElementById('off-min').value) || 0;
-  const sec = parseInt(document.getElementById('off-sec').value) || 0;
+  const min   = parseInt(document.getElementById('off-min').value)   || 0;
+  const sec   = parseInt(document.getElementById('off-sec').value)   || 0;
   const tenth = parseInt(document.getElementById('off-tenth').value) || 0;
-  offsetMs = (min * 60 + sec) * 1000 + tenth * 100;
+  offsetMs   = (min * 60 + sec) * 1000 + tenth * 100;
   startEpoch = Date.now();
   running = true; paused = false;
   timerInterval = setInterval(updateClock, 50);
   document.getElementById('clock').className = 'clock running';
   setStatus('Running', 'badge-running');
   document.getElementById('start-btn').textContent = '▶ Restart';
-  document.getElementById('pause-btn').disabled = false;
-  document.getElementById('record-btn').disabled = false;
+  document.getElementById('pause-btn').disabled   = false;
+  document.getElementById('record-btn').disabled  = false;
 }
 
 function pauseTimer() {
   if (running) {
-    pausedAt = getCurrentMs();
-    offsetMs = pausedAt;
+    pausedAt = getCurrentMs(); offsetMs = pausedAt;
     clearInterval(timerInterval);
     running = false; paused = true;
     document.getElementById('clock').className = 'clock paused';
@@ -474,81 +463,109 @@ function resetTimer() {
   clearInterval(timerInterval);
   running = false; paused = false;
   startEpoch = null; offsetMs = 0; pausedAt = 0;
-  document.getElementById('clock').textContent = '00:00.0';
-  document.getElementById('clock').className = 'clock';
+  document.getElementById('clock').textContent  = '00:00.0';
+  document.getElementById('clock').className    = 'clock';
   setStatus('Not started', 'badge-idle');
-  document.getElementById('start-btn').textContent = '▶ Start timer';
-  document.getElementById('pause-btn').disabled = true;
-  document.getElementById('pause-btn').textContent = '⏸ Pause';
-  document.getElementById('record-btn').disabled = true;
+  document.getElementById('start-btn').textContent  = '▶ Start timer';
+  document.getElementById('pause-btn').disabled     = true;
+  document.getElementById('pause-btn').textContent  = '⏸ Pause';
+  document.getElementById('record-btn').disabled    = true;
 }
 
 function setStatus(label, cls) {
   const el = document.getElementById('status-badge');
-  el.textContent = label;
-  el.className = 'badge ' + cls;
+  el.textContent = label; el.className = 'badge ' + cls;
 }
 
 // ── Record finisher ────────────────────────────────────────────────────────
 function recordFinisher() {
-  const ms = getCurrentMs();
-  const bib = document.getElementById('bib-in').value.trim();
-  const name = document.getElementById('name-in').value.trim();
+  const ms       = getCurrentMs();
   const recorder = document.getElementById('recorder-name').value.trim() || 'Unknown';
+  const meet     = document.getElementById('meet-name').value.trim();
+  const division = document.getElementById('division').value.trim();
+
   localStorage.setItem('xc_recorder_name', recorder);
+  localStorage.setItem('xc_meet_name', meet);
+  localStorage.setItem('xc_division',  division);
+
+  // Overall place = total finishers so far + 1 (finishers is newest-first, so length is accurate)
+  const place = finishers.length + 1;
 
   const entry = {
-    place: finishers.length + 1,
-    ms,
+    place, ms,
     time: msToDisplay(ms),
-    bib,
-    name,
+    bib: '',
     recorder,
+    meet,
+    division,
     timestamp: new Date().toISOString(),
     synced: false
   };
-  finishers.push(entry);
-  document.getElementById('bib-in').value = '';
-  document.getElementById('name-in').value = '';
-  document.getElementById('bib-in').focus();
+
+  // Prepend — newest first
+  finishers.unshift(entry);
+
+  // Update the latest banner
+  document.getElementById('latest-banner').classList.add('visible');
+  document.getElementById('latest-place').textContent = '#' + place;
+  document.getElementById('latest-time').textContent  = entry.time;
+
   renderList();
-  syncToSheets(entry, finishers.length - 1);
+  syncToSheets(entry, 0);
+}
+
+// ── Bib edit (inline, after the fact) ─────────────────────────────────────
+function bibChanged(idx, val) {
+  finishers[idx].bib = val.trim();
+  // Optionally re-sync the updated bib
+  syncBibUpdate(finishers[idx]);
+}
+
+async function syncBibUpdate(entry) {
+  if (!scriptUrl) return;
+  try {
+    const url = buildUrl(entry) + '&action=updateBib';
+    await fetch(url, { method: 'GET', mode: 'no-cors' });
+  } catch(e) { /* silent */ }
 }
 
 // ── Google Sheets sync ─────────────────────────────────────────────────────
+function buildUrl(entry) {
+  return scriptUrl
+    + '?place='     + encodeURIComponent(entry.place)
+    + '&time='      + encodeURIComponent(entry.time)
+    + '&bib='       + encodeURIComponent(entry.bib)
+    + '&recorder='  + encodeURIComponent(entry.recorder)
+    + '&meet='      + encodeURIComponent(entry.meet)
+    + '&division='  + encodeURIComponent(entry.division)
+    + '&timestamp=' + encodeURIComponent(entry.timestamp);
+}
+
 async function syncToSheets(entry, idx) {
-  if (!scriptUrl) {
-    setSyncStatus('Not synced — no script URL configured', false);
-    return;
-  }
+  if (!scriptUrl) { setSyncStatus('Not synced — no script URL set', false); return; }
   setSyncStatus('Syncing…', null);
   try {
-    const url = scriptUrl + '?bib=' + encodeURIComponent(entry.bib)
-      + '&name=' + encodeURIComponent(entry.name)
-      + '&time=' + encodeURIComponent(entry.time)
-      + '&place=' + entry.place
-      + '&recorder=' + encodeURIComponent(entry.recorder)
-      + '&timestamp=' + encodeURIComponent(entry.timestamp);
-    await fetch(url, { method: 'GET', mode: 'no-cors' });
-    // no-cors means we can't read the response, so we optimistically mark synced
+    await fetch(buildUrl(entry), { method: 'GET', mode: 'no-cors' });
     finishers[idx].synced = true;
     renderList();
     setSyncStatus('Last sync: ' + new Date().toLocaleTimeString(), true);
-  } catch (e) {
-    setSyncStatus('Sync failed — will retry on next record', false);
+  } catch(e) {
+    setSyncStatus('Sync failed — use CSV export as backup', false);
   }
 }
 
 function setSyncStatus(msg, ok) {
   const el = document.getElementById('sync-status');
-  el.textContent = msg;
-  el.className = 'sync-status ' + (ok === true ? 'sync-ok' : ok === false ? 'sync-err' : '');
+  el.textContent  = msg;
+  el.className    = 'sync-status ' + (ok === true ? 'sync-ok' : ok === false ? 'sync-err' : '');
 }
 
-// ── Render list ────────────────────────────────────────────────────────────
+// ── Render list (newest first) ─────────────────────────────────────────────
 function deleteFinisher(idx) {
   finishers.splice(idx, 1);
-  finishers.forEach((f, i) => f.place = i + 1);
+  // Recalculate places (list is newest-first, place 1 = first finisher = last in array)
+  const total = finishers.length;
+  finishers.forEach((f, i) => f.place = total - i);
   renderList();
 }
 
@@ -559,42 +576,55 @@ function renderList() {
     list.innerHTML = '<div class="empty-state">No finishers recorded yet.</div>';
     return;
   }
+  // finishers[0] = most recent = highest place number
   list.innerHTML = finishers.map((f, i) => {
-    const placeClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
-    const syncIcon = f.synced ? '✓' : '·';
-    const syncCls = f.synced ? 'synced' : 'unsynced';
-    const info = [f.bib ? '#' + f.bib : '', f.name, f.recorder ? '(' + f.recorder + ')' : ''].filter(Boolean).join(' ');
+    // Medal colors based on finish order (place 1,2,3)
+    const placeClass = f.place === 1 ? 'gold' : f.place === 2 ? 'silver' : f.place === 3 ? 'bronze' : '';
+    const syncIcon   = f.synced ? '✓' : '·';
+    const syncCls    = f.synced ? 'synced' : 'unsynced';
     return `<div class="fin-row">
       <span class="fin-place ${placeClass}">${f.place}</span>
       <span class="fin-time">${f.time}</span>
-      <span class="fin-info">${info || '—'}</span>
+      <input class="fin-bib" type="number" inputmode="numeric" placeholder="Bib #"
+             value="${f.bib}" onchange="bibChanged(${i}, this.value)"
+             aria-label="Bib number for place ${f.place}" />
+      <span class="fin-recorder">${f.recorder !== 'Unknown' ? f.recorder : ''}</span>
       <span class="fin-sync ${syncCls}">${syncIcon}</span>
-      <button class="fin-del" onclick="deleteFinisher(${i})" aria-label="Remove">×</button>
+      <button class="fin-del" onclick="deleteFinisher(${i})" aria-label="Remove place ${f.place}">×</button>
     </div>`;
   }).join('');
 }
 
 // ── Export ─────────────────────────────────────────────────────────────────
+function orderedFinishers() {
+  // Return a copy sorted by place (ascending) for export
+  return [...finishers].sort((a, b) => a.place - b.place);
+}
+
 function toCSV() {
-  const rows = [['Place','Time','Bib','Name','Recorder','Timestamp']];
-  finishers.forEach(f => rows.push([f.place, f.time, f.bib, f.name, f.recorder, f.timestamp]));
-  return rows.map(r => r.map(c => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  const rows = [['Place','Time','Bib #','Recorder','Meet','Division','Recorded At']];
+  orderedFinishers().forEach(f =>
+    rows.push([f.place, f.time, f.bib, f.recorder, f.meet, f.division, f.timestamp])
+  );
+  return rows.map(r => r.map(c => '"' + String(c ?? '').replace(/"/g,'""') + '"').join(',')).join('\n');
 }
 
 function exportCSV() {
   if (!finishers.length) { toast('No finishers to export'); return; }
+  const meet = document.getElementById('meet-name').value.trim() || 'race';
+  const div  = document.getElementById('division').value.trim()  || '';
+  const name = [meet, div].filter(Boolean).join('_').replace(/\s+/g,'_') + '_' + new Date().toISOString().slice(0,10);
   const blob = new Blob([toCSV()], { type: 'text/csv' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'race_results_' + new Date().toISOString().slice(0,10) + '.csv';
-  a.click();
+  a.href = URL.createObjectURL(blob); a.download = name + '.csv'; a.click();
 }
 
 function copyForSheets() {
   if (!finishers.length) { toast('No finishers to copy'); return; }
-  const text = ['Place\tTime\tBib\tName\tRecorder\tTimestamp']
-    .concat(finishers.map(f => [f.place, f.time, f.bib, f.name, f.recorder, f.timestamp].join('\t')))
-    .join('\n');
+  const text = ['Place\tTime\tBib #\tRecorder\tMeet\tDivision\tRecorded At']
+    .concat(orderedFinishers().map(f =>
+      [f.place, f.time, f.bib, f.recorder, f.meet, f.division, f.timestamp].join('\t')
+    )).join('\n');
   navigator.clipboard.writeText(text).then(() => toast('Copied — paste into Google Sheets ✓'));
 }
 
@@ -602,8 +632,7 @@ function copyForSheets() {
 let toastTimer;
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
+  el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
